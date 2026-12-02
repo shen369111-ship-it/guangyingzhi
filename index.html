@@ -224,48 +224,21 @@
         </div>
       </div>
 
-      <!-- 中央视图导航 -->
-      <nav class="hidden lg:flex items-center bg-obsidian-900/90 p-1.5 rounded-2xl border border-white/[0.06]">
-        <button onclick="switchView('feed')" id="nav-feed" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all bg-obsidian-800 text-champagne-400 shadow-sm">
-          <i class="fa-solid fa-compass mr-1.5"></i>艺术广场
-        </button>
-        <button onclick="switchView('wallet')" id="nav-wallet" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-zinc-200 transition-all">
-          <i class="fa-solid fa-wallet mr-1.5"></i>我的金库与主页
-        </button>
-        <button onclick="switchView('admin')" id="nav-admin" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-champagne-300 transition-all flex items-center gap-1.5">
-          <i class="fa-solid fa-crown text-champagne-400"></i>平台抽水后台
-          <span id="nav-commission-badge" class="text-[11px] bg-champagne-500/20 text-champagne-300 px-1.5 py-0.5 rounded-md border border-champagne-500/30">15%</span>
-        </button>
-      </nav>
-
-      <!-- 右侧：视角切换器 & 发布按钮 & 账号切换 -->
+      <!-- 右侧：发布按钮 + 账号切换（全屏与预览完全统一） -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- 角色视角快速切换器 -->
-        <div class="hidden md:flex items-center bg-obsidian-950/90 border border-white/10 rounded-xl p-1 text-xs">
-          <button onclick="quickRoleSwitch('reader')" id="role-btn-reader" class="role-pill px-2.5 py-1.5 rounded-lg transition-all text-zinc-400 hover:text-white">
-            读者视角
-          </button>
-          <button onclick="quickRoleSwitch('creator')" id="role-btn-creator" class="role-pill px-2.5 py-1.5 rounded-lg transition-all text-zinc-400 hover:text-white">
-            创作者视角
-          </button>
-          <button onclick="quickRoleSwitch('admin')" id="role-btn-admin" class="role-pill px-2.5 py-1.5 rounded-lg transition-all text-zinc-400 hover:text-white">
-            平台方(抽水)
-          </button>
-        </div>
-
         <!-- 发布作品按钮 -->
         <button onclick="openPublishModal()" class="gold-btn px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-gold-sm">
           <i class="fa-solid fa-feather-pointed"></i>
-          <span class="hidden sm:inline">发布作品</span>
+          <span>发布作品</span>
         </button>
 
         <!-- 当前登录用户下拉菜单 -->
         <div class="relative">
           <button onclick="toggleAccountMenu()" class="flex items-center gap-2.5 bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 rounded-xl p-1.5 pr-3 transition-all">
             <img id="header-user-avatar" src="" alt="Avatar" class="w-8 h-8 rounded-lg object-cover border border-champagne-500/40" />
-            <div class="text-left hidden sm:block">
+            <div class="text-left">
               <div class="flex items-center gap-1">
-                <span id="header-user-name" class="text-xs font-medium text-zinc-100 max-w-[85px] truncate">加载中</span>
+                <span id="header-user-name" class="text-xs font-medium text-zinc-100 max-w-[95px] truncate">加载中</span>
                 <i id="header-user-badge" class="fa-solid fa-circle-check text-champagne-400 text-[10px]"></i>
               </div>
               <div class="text-[11px] text-champagne-400 font-mono" id="header-user-balance">¥0.00</div>
@@ -293,17 +266,19 @@
       </div>
     </div>
 
-    <!-- 移动端底部快捷导航栏 -->
-    <div class="lg:hidden border-t border-white/[0.06] bg-obsidian-950/95 flex justify-around py-2 text-xs">
-      <button onclick="switchView('feed')" class="mobile-nav-btn flex flex-col items-center gap-1 text-champagne-400" data-view="feed">
-        <i class="fa-solid fa-compass text-base"></i><span>艺术广场</span>
-      </button>
-      <button onclick="switchView('wallet')" class="mobile-nav-btn flex flex-col items-center gap-1 text-zinc-400" data-view="wallet">
-        <i class="fa-solid fa-wallet text-base"></i><span>我的金库</span>
-      </button>
-      <button onclick="switchView('admin')" class="mobile-nav-btn flex flex-col items-center gap-1 text-zinc-400" data-view="admin">
-        <i class="fa-solid fa-crown text-base text-champagne-400"></i><span>平台抽水(<span id="mobile-rate-text">15%</span>)</span>
-      </button>
+    <!-- 全端统一第二层沙龙导航条（全屏与预览完全一致） -->
+    <div class="border-t border-champagne-400/15 bg-obsidian-950/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-around sm:justify-center sm:gap-12 text-xs sm:text-sm">
+        <button onclick="switchView('feed')" class="mobile-nav-btn text-champagne-400 font-medium py-1 transition-colors" data-view="feed">
+          <i class="fa-solid fa-compass mr-1.5"></i>艺术广场
+        </button>
+        <button onclick="switchView('wallet')" class="mobile-nav-btn text-zinc-400 hover:text-zinc-200 py-1 transition-colors" data-view="wallet">
+          <i class="fa-solid fa-wallet mr-1.5"></i>我的金库
+        </button>
+        <button onclick="switchView('admin')" class="mobile-nav-btn text-zinc-400 hover:text-champagne-400 py-1 transition-colors" data-view="admin">
+          <i class="fa-solid fa-crown mr-1.5 text-champagne-400"></i>平台抽水(<span id="mobile-rate-text">15%</span>)
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1071,28 +1046,25 @@
     function switchView(viewName) {
       ['feed', 'wallet', 'admin'].forEach(v => {
         document.getElementById(`view-${v}`).classList.add('hidden');
-        const navBtn = document.getElementById(`nav-${v}`);
-        if (navBtn) {
-          navBtn.classList.remove('bg-obsidian-800', 'text-champagne-400', 'shadow-sm');
-          navBtn.classList.add('text-zinc-400');
-        }
       });
 
       document.getElementById(`view-${viewName}`).classList.remove('hidden');
-      const activeNav = document.getElementById(`nav-${viewName}`);
-      if (activeNav) {
-        activeNav.classList.add('bg-obsidian-800', 'text-champagne-400', 'shadow-sm');
-        activeNav.classList.remove('text-zinc-400');
-      }
 
-      // 同步移动端底栏高亮
+      // 同步桌面端导航栏高亮
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        if (tab.dataset.view === viewName) {
+          tab.className = 'nav-tab active px-5 py-2 rounded-xl text-sm font-medium transition-all text-champagne-500 bg-obsidian-850 shadow-sm';
+        } else {
+          tab.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-zinc-400 hover:text-zinc-200';
+        }
+      });
+
+      // 同步移动端导航栏高亮
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         if (btn.dataset.view === viewName) {
-          btn.classList.add('text-champagne-400');
-          btn.classList.remove('text-zinc-400');
+          btn.className = 'mobile-nav-btn text-champagne-400 font-medium py-1';
         } else {
-          btn.classList.remove('text-champagne-400');
-          btn.classList.add('text-zinc-400');
+          btn.className = 'mobile-nav-btn text-zinc-400 py-1';
         }
       });
 
@@ -1868,7 +1840,8 @@
       const creatorRate = 100 - state.platformCommissionRate;
 
       // 更新全站所有比例徽章与滑块视觉
-      document.getElementById('nav-commission-badge').textContent = state.platformCommissionRate + '%';
+      const navBadge = document.getElementById('nav-commission-badge');
+      if (navBadge) navBadge.textContent = state.platformCommissionRate + '%';
       document.getElementById('mobile-rate-text').textContent = state.platformCommissionRate + '%';
       document.getElementById('hero-creator-share').textContent = creatorRate + '%';
       document.getElementById('hero-platform-share').textContent = state.platformCommissionRate + '%';

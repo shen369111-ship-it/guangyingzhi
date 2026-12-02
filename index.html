@@ -188,36 +188,43 @@
       <!-- 品牌 Logo（白金殿堂 · 纯白基底 × 鎏金光圈棱镜星芒） -->
       <div class="flex items-center gap-3.5 cursor-pointer group" onclick="switchView('feed')">
         <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5EBD6] border border-champagne-400/50 flex items-center justify-center shadow-[0_4px_18px_-3px_rgba(197,155,39,0.28)] group-hover:border-champagne-400 group-hover:shadow-[0_6px_24px_-3px_rgba(197,155,39,0.45)] transition-all duration-500 overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-tr from-amber-200/25 via-white/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
-          <svg class="w-7 h-7 relative z-10 group-hover:rotate-45 transition-transform duration-700 ease-out" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 顶部高光反光层 -->
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,0.95),transparent_60%)] pointer-events-none"></div>
+          <!-- 定制鎏金镜头光圈与四芒星 SVG -->
+          <svg class="w-7 h-7 relative z-10 transition-transform duration-700 ease-out group-hover:rotate-45" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="lumiereGold" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#DFB858"/>
-                <stop offset="45%" stop-color="#B8860B"/>
-                <stop offset="100%" stop-color="#8C650D"/>
+              <linearGradient id="goldLogoGrad" x1="3" y1="3" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8C650D" />
+                <stop offset="35%" stop-color="#D4AF37" />
+                <stop offset="70%" stop-color="#B8860B" />
+                <stop offset="100%" stop-color="#E5C158" />
               </linearGradient>
-              <linearGradient id="lumiereGoldSubtle" x1="44" y1="4" x2="4" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#C59B27" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#DFB858" stop-opacity="0.35"/>
+              <linearGradient id="goldStarGrad" x1="12" y1="12" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B8860B" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#8C650D" />
               </linearGradient>
             </defs>
-            <circle cx="24" cy="24" r="20" stroke="url(#lumiereGoldSubtle)" stroke-width="1.2" stroke-dasharray="3 2"/>
-            <rect x="11.5" y="11.5" width="25" height="25" rx="4" transform="rotate(45 24 24)" stroke="url(#lumiereGold)" stroke-width="1.6"/>
-            <circle cx="24" cy="24" r="10.5" stroke="url(#lumiereGold)" stroke-width="1.5"/>
-            <path d="M24 13.5L28.5 21.5M34.5 24L26.5 28.5M24 34.5L19.5 26.5M13.5 24L21.5 19.5" stroke="url(#lumiereGold)" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M24 18.5C24 21.8 26.2 24 29.5 24C26.2 24 24 26.2 24 29.5C24 26.2 21.8 24 18.5 24C21.8 24 24 21.8 24 18.5Z" fill="url(#lumiereGold)"/>
+            <!-- 外层鎏金细环 -->
+            <circle cx="18" cy="18" r="14.5" stroke="url(#goldLogoGrad)" stroke-width="1.35" stroke-opacity="0.9" />
+            <!-- 旋转取景框（象征银幕与文字书页） -->
+            <rect x="8.8" y="8.8" width="18.4" height="18.4" rx="4.2" transform="rotate(45 18 18)" stroke="url(#goldLogoGrad)" stroke-width="1.2" stroke-opacity="0.6" />
+            <!-- 镜头光圈叶片弧线 -->
+            <path d="M18 5.5C22.2 5.5 25.9 7.6 28.2 10.8M30.5 18C30.5 22.2 28.4 25.9 25.2 28.2M18 30.5C13.8 30.5 10.1 28.4 7.8 25.2M5.5 18C5.5 13.8 7.6 10.1 10.8 7.8" stroke="url(#goldLogoGrad)" stroke-width="1.5" stroke-linecap="round" />
+            <!-- 中心四芒星（象征光影灵感） -->
+            <path d="M18 10.2C18.35 14.65 21.35 17.65 25.8 18C21.35 18.35 18.35 21.35 18 25.8C17.65 21.35 14.65 18.35 10.2 18C14.65 17.65 17.65 14.65 18 10.2Z" fill="url(#goldStarGrad)" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] gold-gradient-text">LUMIÈRE</span>
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-champagne-500 border border-champagne-400/45 bg-champagne-900 px-2 py-0.5 rounded-full font-medium">Salon</span>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.16em] gold-gradient-text">LUMIÈRE</span>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] px-2 py-0.5 rounded-full border border-champagne-400/50 text-champagne-600 bg-gradient-to-r from-[#FFFDF7] to-[#F7EED8] font-semibold">Salon</span>
           </div>
-          <p class="text-[11px] text-zinc-400 tracking-widest hidden sm:block">光影志 · 独立影像与深度文字艺术沙龙</p>
+          <p class="text-[11px] text-zinc-500 tracking-widest hidden sm:block">光影志 · 独立影像与深度文字沙龙</p>
         </div>
       </div>
 
-      <!-- 中央视图导航（桌面端） -->
+      <!-- 中央视图导航 -->
       <nav class="hidden lg:flex items-center bg-obsidian-900/90 p-1.5 rounded-2xl border border-white/[0.06]">
         <button onclick="switchView('feed')" id="nav-feed" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all bg-obsidian-800 text-champagne-400 shadow-sm">
           <i class="fa-solid fa-compass mr-1.5"></i>艺术广场
@@ -286,19 +293,16 @@
       </div>
     </div>
 
-    <!-- 移动端底部快捷导航条 -->
-    <div class="lg:hidden flex items-center justify-around border-t border-white/[0.06] bg-obsidian-950/95 py-2 px-2 text-xs">
+    <!-- 移动端底部快捷导航栏 -->
+    <div class="lg:hidden border-t border-white/[0.06] bg-obsidian-950/95 flex justify-around py-2 text-xs">
       <button onclick="switchView('feed')" class="mobile-nav-btn flex flex-col items-center gap-1 text-champagne-400" data-view="feed">
-        <i class="fa-solid fa-compass text-base"></i>
-        <span>艺术广场</span>
+        <i class="fa-solid fa-compass text-base"></i><span>艺术广场</span>
       </button>
       <button onclick="switchView('wallet')" class="mobile-nav-btn flex flex-col items-center gap-1 text-zinc-400" data-view="wallet">
-        <i class="fa-solid fa-wallet text-base"></i>
-        <span>我的金库</span>
+        <i class="fa-solid fa-wallet text-base"></i><span>我的金库</span>
       </button>
       <button onclick="switchView('admin')" class="mobile-nav-btn flex flex-col items-center gap-1 text-zinc-400" data-view="admin">
-        <i class="fa-solid fa-crown text-base"></i>
-        <span>平台抽水(<span id="mobile-rate-text">15%</span>)</span>
+        <i class="fa-solid fa-crown text-base text-champagne-400"></i><span>平台抽水(<span id="mobile-rate-text">15%</span>)</span>
       </button>
     </div>
   </header>

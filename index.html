@@ -15,7 +15,6 @@
 
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -24,24 +23,24 @@
           },
           colors: {
             obsidian: {
-              950: '#070709',
-              900: '#0D0E12',
-              850: '#13151B',
-              800: '#1A1D24',
-              700: '#252932',
+              950: '#FAF8F5', // 温润象牙白主底色
+              900: '#F4F0E8', // 浅香槟羊皮纸次底色
+              850: '#FFFFFF', // 纯白高定卡片底色
+              800: '#EDE7DC', // 柔和暖灰白悬浮层
+              700: '#DFD6C7', // 暖金灰分割线
             },
             champagne: {
-              300: '#F3E5AB',
-              400: '#E5C158',
-              500: '#D4AF37',
-              600: '#AA8A26',
-              900: '#3D310E',
+              300: '#DFB858', // 亮鎏金
+              400: '#C59B27', // 典雅皇室金
+              500: '#B08418', // 深邃哑光金
+              600: '#8C650D', // 琥珀古铜金
+              900: '#FFFDF7', // 极浅金调白
             }
           },
           boxShadow: {
-            'gold-glow': '0 0 30px -5px rgba(212, 175, 55, 0.25)',
-            'gold-sm': '0 4px 15px -3px rgba(212, 175, 55, 0.2)',
-            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.6)',
+            'gold-glow': '0 12px 36px -6px rgba(197, 155, 39, 0.25)',
+            'gold-sm': '0 6px 20px -4px rgba(197, 155, 39, 0.28)',
+            'glass': '0 12px 40px -10px rgba(42, 34, 22, 0.08)',
           }
         }
       }
@@ -49,71 +48,73 @@
   </script>
 
   <style>
-    /* 自定义滚动条与电影感质感 */
+    /* 自定义滚动条与象牙白鎏金质感 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #070709;
+      background: #FAF8F5;
     }
     ::-webkit-scrollbar-thumb {
-      background: #252932;
+      background: #DFD6C7;
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
+      background: #C59B27;
     }
 
     body {
-      background-color: #070709;
-      color: #EAEAEF;
+      background-color: #FAF8F5;
+      color: #1C1917;
       overflow-x: hidden;
       background-image: 
-        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(120, 95, 40, 0.05) 0%, transparent 40%);
+        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(223, 184, 88, 0.08) 0%, transparent 45%);
     }
 
     .glass-panel {
-      background: rgba(19, 21, 27, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 155, 39, 0.18);
+      box-shadow: 0 8px 30px -12px rgba(28, 25, 23, 0.06);
     }
 
     .glass-gold {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(19, 21, 27, 0.85) 100%);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF9EE 55%, #F8F0DC 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 155, 39, 0.38);
+      box-shadow: 0 14px 38px -12px rgba(176, 132, 24, 0.14);
     }
 
     .gold-gradient-text {
-      background: linear-gradient(135deg, #F5E6B3 0%, #D4AF37 50%, #AA8A26 100%);
+      background: linear-gradient(135deg, #8C650D 0%, #C59B27 48%, #DFB858 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .gold-btn {
-      background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
-      color: #09090B;
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #FFFFFF;
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .gold-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 25px -4px rgba(212, 175, 55, 0.45);
-      filter: brightness(1.06);
+      box-shadow: 0 10px 26px -4px rgba(184, 134, 11, 0.42);
+      filter: brightness(1.05);
     }
     .gold-btn:active {
       transform: translateY(0);
     }
 
-    /* 电影胶片颗粒感叠加 */
+    /* 细腻艺术纸张纹理叠加 */
     .film-grain {
       pointer-events: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      opacity: 0.025;
+      opacity: 0.018;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
@@ -126,10 +127,10 @@
       position: absolute;
       white-space: nowrap;
       animation: danmakuMove 11s linear forwards;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
     }
 
-    /* 滑块样式 */
+    /* 鎏金滑块样式 */
     input[type=range].gold-slider {
       -webkit-appearance: none;
       background: transparent;
@@ -137,18 +138,18 @@
     input[type=range].gold-slider::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 999px;
-      background: #252932;
+      background: #E7DEC8;
     }
     input[type=range].gold-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       height: 20px;
       width: 20px;
       border-radius: 50%;
-      background: #E5C158;
-      border: 3px solid #0D0E12;
+      background: linear-gradient(135deg, #E5C158, #B8860B);
+      border: 3px solid #FFFFFF;
       margin-top: -7px;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+      box-shadow: 0 2px 10px rgba(184, 134, 11, 0.55);
     }
 
     .card-hover {
@@ -156,54 +157,63 @@
     }
     .card-hover:hover {
       transform: translateY(-4px);
-      border-color: rgba(212, 175, 55, 0.35);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -10px rgba(212, 175, 55, 0.15);
+      border-color: rgba(197, 155, 39, 0.48);
+      box-shadow: 0 20px 40px -15px rgba(28, 25, 23, 0.1), 0 0 24px -8px rgba(197, 155, 39, 0.22);
     }
+
+    /* 亮白鎏金浅色模式文字与边框自动适配层 */
+    .text-white { color: #1C1917 !important; }
+    .text-zinc-100 { color: #1C1917 !important; }
+    .text-zinc-200 { color: #292524 !important; }
+    .text-zinc-300 { color: #44403C !important; }
+    .text-zinc-400 { color: #78716C !important; }
+    .text-zinc-500 { color: #A8A29E !important; }
+    .border-white\/10, .border-white\/15, .border-white\/5, .border-white\/\[0\.06\], .border-white\/\[0\.07\] {
+      border-color: rgba(197, 155, 39, 0.18) !important;
+    }
+    .gold-btn, .gold-btn * { color: #FFFFFF !important; }
+    #cinema-screen .text-white, #cinema-screen .text-zinc-200 { color: #FFFFFF !important; }
+    .bg-champagne-500.text-obsidian-950 { color: #FFFFFF !important; }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-champagne-500/30 selection:text-champagne-300">
+<body class="font-sans antialiased selection:bg-champagne-400/25 selection:text-champagne-600">
   <div class="film-grain"></div>
 
   <!-- 全局 Toast 通知容器 -->
   <div id="toast-container" class="fixed top-20 right-5 z-[100] flex flex-col gap-3 pointer-events-none max-w-sm w-full"></div>
 
   <!-- 顶部导航栏 -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-white/[0.06]">
+  <header class="sticky top-0 z-40 glass-panel border-b border-champagne-400/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- 品牌 Logo（定制光影镜头光圈 + 棱镜星芒高定 SVG 徽标） -->
+      <!-- 品牌 Logo（白金殿堂 · 纯白基底 × 鎏金光圈棱镜星芒） -->
       <div class="flex items-center gap-3.5 cursor-pointer group" onclick="switchView('feed')">
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-obsidian-800 via-obsidian-900 to-obsidian-950 border border-champagne-500/40 flex items-center justify-center shadow-gold-sm group-hover:border-champagne-400 group-hover:shadow-gold-glow transition-all duration-500 overflow-hidden">
-          <!-- 内部微光晕 -->
-          <div class="absolute inset-0 bg-radial from-champagne-400/20 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"></div>
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5EBD6] border border-champagne-400/50 flex items-center justify-center shadow-[0_4px_18px_-3px_rgba(197,155,39,0.28)] group-hover:border-champagne-400 group-hover:shadow-[0_6px_24px_-3px_rgba(197,155,39,0.45)] transition-all duration-500 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-tr from-amber-200/25 via-white/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
           <svg class="w-7 h-7 relative z-10 group-hover:rotate-45 transition-transform duration-700 ease-out" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="lumiereGold" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF2C6"/>
-                <stop offset="45%" stop-color="#E5C158"/>
-                <stop offset="100%" stop-color="#9E7B1C"/>
+                <stop offset="0%" stop-color="#DFB858"/>
+                <stop offset="45%" stop-color="#B8860B"/>
+                <stop offset="100%" stop-color="#8C650D"/>
               </linearGradient>
-              <linearGradient id="lumiereSubtle" x1="44" y1="4" x2="4" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F3E5AB" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#AA8A26" stop-opacity="0.25"/>
+              <linearGradient id="lumiereGoldSubtle" x1="44" y1="4" x2="4" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C59B27" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#DFB858" stop-opacity="0.35"/>
               </linearGradient>
             </defs>
-            <!-- 外层精细刻度光环 -->
-            <circle cx="24" cy="24" r="20" stroke="url(#lumiereSubtle)" stroke-width="1.2" stroke-dasharray="3 2"/>
-            <!-- 旋转建筑感方框（象征长文书页与取景画幅） -->
-            <rect x="11.5" y="11.5" width="25" height="25" rx="4" transform="rotate(45 24 24)" stroke="url(#lumiereGold)" stroke-width="1.5"/>
-            <!-- 镜头光圈叶片几何 -->
-            <circle cx="24" cy="24" r="10.5" stroke="url(#lumiereGold)" stroke-width="1.4"/>
-            <path d="M24 13.5L28.5 21.5M34.5 24L26.5 28.5M24 34.5L19.5 26.5M13.5 24L21.5 19.5" stroke="url(#lumiereGold)" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- 中心四芒星（象征光影灵感之核） -->
+            <circle cx="24" cy="24" r="20" stroke="url(#lumiereGoldSubtle)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <rect x="11.5" y="11.5" width="25" height="25" rx="4" transform="rotate(45 24 24)" stroke="url(#lumiereGold)" stroke-width="1.6"/>
+            <circle cx="24" cy="24" r="10.5" stroke="url(#lumiereGold)" stroke-width="1.5"/>
+            <path d="M24 13.5L28.5 21.5M34.5 24L26.5 28.5M24 34.5L19.5 26.5M13.5 24L21.5 19.5" stroke="url(#lumiereGold)" stroke-width="1.3" stroke-linecap="round"/>
             <path d="M24 18.5C24 21.8 26.2 24 29.5 24C26.2 24 24 26.2 24 29.5C24 26.2 21.8 24 18.5 24C21.8 24 24 21.8 24 18.5Z" fill="url(#lumiereGold)"/>
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
             <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] gold-gradient-text">LUMIÈRE</span>
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-champagne-400/80 border border-champagne-500/30 px-2 py-0.5 rounded-full">Salon</span>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-champagne-500 border border-champagne-400/45 bg-champagne-900 px-2 py-0.5 rounded-full font-medium">Salon</span>
           </div>
-          <p class="text-[11px] text-zinc-400 tracking-widest hidden sm:block">光影志 · 独立影像与深度文字沙龙</p>
+          <p class="text-[11px] text-zinc-400 tracking-widest hidden sm:block">光影志 · 独立影像与深度文字艺术沙龙</p>
         </div>
       </div>
 
@@ -568,16 +578,16 @@
         <!-- 可视化分账比例条 -->
         <div class="mt-6 pt-6 border-t border-white/10">
           <div class="flex justify-between text-xs font-medium mb-2">
-            <span class="text-emerald-400">创作者获得：<strong id="bar-creator-pct">85%</strong></span>
-            <span class="text-champagne-400">平台抽水：<strong id="bar-platform-pct">15%</strong></span>
+            <span class="text-emerald-600">创作者获得：<strong id="bar-creator-pct">85%</strong></span>
+            <span class="text-champagne-500">平台抽水：<strong id="bar-platform-pct">15%</strong></span>
           </div>
-          <div class="w-full h-4 rounded-full bg-obsidian-950 overflow-hidden flex p-0.5 border border-white/10">
+          <div class="w-full h-4 rounded-full bg-obsidian-900 overflow-hidden flex p-0.5 border border-champagne-400/30">
             <div id="bar-creator-fill" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-l-full transition-all duration-300" style="width: 85%"></div>
-            <div id="bar-platform-fill" class="h-full bg-gradient-to-r from-champagne-500 to-champagne-300 rounded-r-full transition-all duration-300" style="width: 15%"></div>
+            <div id="bar-platform-fill" class="h-full bg-gradient-to-r from-champagne-500 via-champagne-400 to-champagne-300 rounded-r-full transition-all duration-300" style="width: 15%"></div>
           </div>
           <p class="text-xs text-zinc-400 mt-3">
             <i class="fa-solid fa-circle-info text-champagne-400 mr-1"></i>
-            以单笔 <strong class="text-white">¥100.00</strong> 赞赏为例：创作者实得 <strong id="sim-creator-100" class="text-emerald-400">¥85.00</strong>，您的平台金库直接入账 <strong id="sim-platform-100" class="text-champagne-400">¥15.00</strong>。
+            以单笔 <strong class="text-white">¥100.00</strong> 赞赏为例：创作者实得 <strong id="sim-creator-100" class="text-emerald-600">¥85.00</strong>，您的平台金库直接入账 <strong id="sim-platform-100" class="text-champagne-500">¥15.00</strong>。
           </p>
         </div>
       </div>
